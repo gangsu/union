@@ -1,0 +1,736 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Landscape of Blockchain Interoperability: A Deep Dive</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #0d1a2e;
+            color: #e0e0e0;
+        }
+        .card {
+            background-color: #1a2a44;
+            border-radius: 0.75rem;
+            padding: 1.5rem;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1), 0 1px 3px rgba(0, 0, 0, 0.08);
+            border: 1px solid #3a506b;
+        }
+        .chart-container {
+            position: relative;
+            width: 100%;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+            height: 350px;
+            max-height: 400px;
+        }
+        @media (min-width: 768px) {
+            .chart-container {
+                height: 400px;
+            }
+        }
+        .flow-chart-node {
+            background-color: #2c3e50;
+            border: 2px solid #56cbf9;
+            color: #ffffff;
+            padding: 0.75rem 1.5rem;
+            border-radius: 0.5rem;
+            text-align: center;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.2);
+            transition: transform 0.2s;
+        }
+        .flow-chart-node:hover {
+            transform: translateY(-5px);
+        }
+        .flow-chart-arrow {
+            font-size: 2rem;
+            color: #56cbf9;
+            line-height: 1;
+        }
+        .stat-card {
+            background-color: #56cbf9;
+            color: #0d1a2e;
+            padding: 1.5rem;
+            border-radius: 0.75rem;
+            text-align: center;
+        }
+        .stat-number {
+            font-size: 3rem;
+            font-weight: 700;
+        }
+        .stat-label {
+            font-size: 1rem;
+            font-weight: 600;
+            margin-top: 0.5rem;
+        }
+        .lang-btn {
+            background-color: #56cbf9;
+            color: #0d1a2e;
+            font-weight: 600;
+            padding: 0.5rem 1rem;
+            border-radius: 0.5rem;
+            cursor: pointer;
+            transition: background-color 0.2s;
+        }
+        .lang-btn:hover {
+            background-color: #40a9e0;
+        }
+    </style>
+</head>
+<body class="antialiased">
+
+    <div class="container mx-auto p-4 md:p-8">
+
+        <header class="text-center mb-12 relative">
+            <button id="lang-toggle" class="lang-btn absolute top-0 right-0">中文 / EN</button>
+            <div id="en-content-header" class="lang-content">
+                <h1 class="text-4xl md:text-5xl font-bold text-white mb-4">The Quest for a Connected Blockchain Universe</h1>
+                <p class="text-lg md:text-xl text-gray-300 max-w-3xl mx-auto">An infographic exploring the complex world of blockchain interoperability, comparing leading protocols and highlighting the innovative approach of Union.</p>
+            </div>
+            <div id="zh-content-header" class="lang-content hidden">
+                <h1 class="text-4xl md:text-5xl font-bold text-white mb-4">连接区块链宇宙的探索</h1>
+                <p class="text-lg md:text-xl text-gray-300 max-w-3xl mx-auto">本信息图表深入探讨了复杂的区块链互操作性世界，比较了主流协议，并重点介绍了 Union 的创新方法。</p>
+            </div>
+        </header>
+
+        <main>
+            <section id="problem" class="mb-16">
+                <div class="card">
+                    <div id="en-content-problem" class="lang-content">
+                        <h2 class="text-3xl font-bold text-center mb-6 text-[#56cbf9]">The Fragmentation Challenge</h2>
+                        <p class="text-center text-gray-300 mb-8 max-w-4xl mx-auto">The modern blockchain ecosystem is a collection of isolated "islands"—Layer 1s, Layer 2s, and app-chains—that cannot natively communicate. This fragmentation stifles innovation, complicates user experience, and limits the potential of decentralized applications.</p>
+                        <div class="grid grid-cols-1 md:grid-cols-3 gap-8 text-center">
+                            <div class="p-4 bg-gray-800 rounded-lg">
+                                <div class="text-5xl mb-2">💧</div>
+                                <h3 class="text-xl font-semibold text-white">Siloed Liquidity</h3>
+                                <p class="text-gray-400 mt-2">Assets are trapped on their native chains, preventing efficient capital flow and use across the broader ecosystem.</p>
+                            </div>
+                            <div class="p-4 bg-gray-800 rounded-lg">
+                                <div class="text-5xl mb-2">😵</div>
+                                <h3 class="text-xl font-semibold text-white">Poor User Experience</h3>
+                                <p class="text-gray-400 mt-2">Users must navigate multiple wallets, bridges, and interfaces, creating a complex and error-prone journey.</p>
+                            </div>
+                            <div class="p-4 bg-gray-800 rounded-lg">
+                                <div class="text-5xl mb-2">🧩</div>
+                                <h3 class="text-xl font-semibold text-white">Limited dApp Composability</h3>
+                                <p class="text-gray-400 mt-2">Developers cannot easily combine features from different chains, hindering the creation of powerful, cross-chain applications.</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div id="zh-content-problem" class="lang-content hidden">
+                        <h2 class="text-3xl font-bold text-center mb-6 text-[#56cbf9]">碎片化挑战</h2>
+                        <p class="text-center text-gray-300 mb-8 max-w-4xl mx-auto">现代区块链生态系统是由一个个孤立的“岛屿”——Layer 1s、Layer 2s 和应用链——组成，它们无法原生通信。这种碎片化扼杀了创新，复杂了用户体验，并限制了去中心化应用的潜力。</p>
+                        <div class="grid grid-cols-1 md:grid-cols-3 gap-8 text-center">
+                            <div class="p-4 bg-gray-800 rounded-lg">
+                                <div class="text-5xl mb-2">💧</div>
+                                <h3 class="text-xl font-semibold text-white">流动性孤岛</h3>
+                                <p class="text-gray-400 mt-2">资产被困在各自的链上，阻碍了资本在整个生态系统中的高效流动和使用。</p>
+                            </div>
+                            <div class="p-4 bg-gray-800 rounded-lg">
+                                <div class="text-5xl mb-2">😵</div>
+                                <h3 class="text-xl font-semibold text-white">糟糕的用户体验</h3>
+                                <p class="text-gray-400 mt-2">用户必须操作多个钱包、桥接器和界面，这使得操作复杂且容易出错。</p>
+                            </div>
+                            <div class="p-4 bg-gray-800 rounded-lg">
+                                <div class="text-5xl mb-2">🧩</div>
+                                <h3 class="text-xl font-semibold text-white">有限的 dApp 可组合性</h3>
+                                <p class="text-gray-400 mt-2">开发者无法轻松组合来自不同链的功能，阻碍了强大跨链应用的创造。</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section id="union-solution" class="mb-16">
+                <div id="en-content-union" class="lang-content">
+                    <h2 class="text-3xl font-bold text-center mb-8 text-[#56cbf9]">Union's Solution: Trust-Minimized Interoperability with ZKPs</h2>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-8 items-center">
+                        <div class="card">
+                            <h3 class="text-2xl font-semibold mb-4 text-white">How Union Works</h3>
+                            <p class="text-gray-300 mb-6">Union introduces a novel approach by integrating Zero-Knowledge Proofs (ZKPs) directly into its consensus validation mechanism. This allows for mathematically secure, trust-minimized communication without relying on external, trusted third parties.</p>
+                            <div class="space-y-4">
+                                <div class="flow-chart-node"><span>1. Transaction Initiated on Chain A</span></div>
+                                <div class="flex justify-center"><div class="flow-chart-arrow">↓</div></div>
+                                <div class="flow-chart-node"><span>2. ZK-Proof of State Change Generated</span></div>
+                                <div class="flex justify-center"><div class="flow-chart-arrow">↓</div></div>
+                                <div class="flow-chart-node"><span>3. Proof Submitted to Chain B</span></div>
+                                <div class="flex justify-center"><div class="flow-chart-arrow">↓</div></div>
+                                <div class="flow-chart-node"><span>4. On-Chain Verifier Confirms Proof</span></div>
+                                <div class="flex justify-center"><div class="flow-chart-arrow">↓</div></div>
+                                <div class="flow-chart-node bg-[#00f5d4] border-[#00f5d4] text-black"><span>5. Transaction Settled on Chain B</span></div>
+                            </div>
+                        </div>
+                        <div class="card">
+                            <h3 class="text-2xl font-semibold mb-4 text-white">Core Technology Stack</h3>
+                            <p class="text-gray-300 mb-6">Union's power comes from a vertically integrated stack of custom-built components designed for performance and security.</p>
+                            <ul class="space-y-4">
+                                <li class="flex items-start">
+                                    <span class="text-2xl mr-4 text-[#56cbf9]">⚙️</span>
+                                    <div>
+                                        <h4 class="font-bold text-lg text-white">Galois</h4>
+                                        <p class="text-gray-400">The ZKP engine focused on high-speed, low-cost consensus validation, designed to outperform other ZK bridges.</p>
+                                    </div>
+                                </li>
+                                <li class="flex items-start">
+                                    <span class="text-2xl mr-4 text-[#56cbf9]">🔗</span>
+                                    <div>
+                                        <h4 class="font-bold text-lg text-white">CometBLS</h4>
+                                        <p class="text-gray-400">An enhanced consensus engine (based on Tendermint) optimized for efficient ZKP generation, reducing proof times and costs.</p>
+                                    </div>
+                                </li>
+                                <li class="flex items-start">
+                                    <span class="text-2xl mr-4 text-[#56cbf9]">🚀</span>
+                                    <div>
+                                        <h4 class="font-bold text-lg text-white">Voyager</h4>
+                                        <p class="text-gray-400">An in-house relayer that ensures efficient and independent data transfer between chains, with a roadmap for a decentralized proof market.</p>
+                                    </div>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+                <div id="zh-content-union" class="lang-content hidden">
+                    <h2 class="text-3xl font-bold text-center mb-8 text-[#56cbf9]">Union 的解决方案：基于 ZKP 的信任最小化互操作性</h2>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-8 items-center">
+                        <div class="card">
+                            <h3 class="text-2xl font-semibold mb-4 text-white">Union 工作原理</h3>
+                            <p class="text-gray-300 mb-6">Union 通过将零知识证明（ZKP）直接集成到其共识验证机制中，引入了一种新颖的方法。这使得无需依赖外部可信第三方，即可实现数学上安全、信任最小化的通信。</p>
+                            <div class="space-y-4">
+                                <div class="flow-chart-node"><span>1. 在链 A 上发起交易</span></div>
+                                <div class="flex justify-center"><div class="flow-chart-arrow">↓</div></div>
+                                <div class="flow-chart-node"><span>2. 生成状态变更的 ZK 证明</span></div>
+                                <div class="flex justify-center"><div class="flow-chart-arrow">↓</div></div>
+                                <div class="flow-chart-node"><span>3. 证明提交到链 B</span></div>
+                                <div class="flex justify-center"><div class="flow-chart-arrow">↓</div></div>
+                                <div class="flow-chart-node"><span>4. 链上验证器确认证明</span></div>
+                                <div class="flex justify-center"><div class="flow-chart-arrow">↓</div></div>
+                                <div class="flow-chart-node bg-[#00f5d4] border-[#00f5d4] text-black"><span>5. 在链 B 上完成交易</span></div>
+                            </div>
+                        </div>
+                        <div class="card">
+                            <h3 class="text-2xl font-semibold mb-4 text-white">核心技术栈</h3>
+                            <p class="text-gray-300 mb-6">Union 的力量来自于一个垂直整合的、专为性能和安全设计的定制组件堆栈。</p>
+                            <ul class="space-y-4">
+                                <li class="flex items-start">
+                                    <span class="text-2xl mr-4 text-[#56cbf9]">⚙️</span>
+                                    <div>
+                                        <h4 class="font-bold text-lg text-white">Galois</h4>
+                                        <p class="text-gray-400">专注于高速、低成本共识验证的 ZKP 引擎，旨在超越其他 ZK 桥接器。</p>
+                                    </div>
+                                </li>
+                                <li class="flex items-start">
+                                    <span class="text-2xl mr-4 text-[#56cbf9]">🔗</span>
+                                    <div>
+                                        <h4 class="font-bold text-lg text-white">CometBLS</h4>
+                                        <p class="text-gray-400">基于 Tendermint 的增强共识引擎，专为高效的 ZKP 生成而优化，减少证明时间和成本。</p>
+                                    </div>
+                                </li>
+                                <li class="flex items-start">
+                                    <span class="text-2xl mr-4 text-[#56cbf9]">🚀</span>
+                                    <div>
+                                        <h4 class="font-bold text-lg text-white">Voyager</h4>
+                                        <p class="text-gray-400">一个内部中继器，确保链间高效和独立的数据传输，并计划建立一个去中心化的证明市场。</p>
+                                    </div>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section id="comparison" class="mb-16">
+                <div id="en-content-comparison" class="lang-content">
+                    <h2 class="text-3xl font-bold text-center mb-8 text-[#56cbf9]">The Interoperability Spectrum: A Comparative Analysis</h2>
+                    <p class="text-center text-gray-300 mb-8 max-w-4xl mx-auto">Not all interoperability solutions are created equal. They exist on a spectrum of trust, from fully trust-minimized protocols to those relying on external validators. Understanding these differences is key to evaluating their security and decentralization.</p>
+                </div>
+                <div id="zh-content-comparison" class="lang-content hidden">
+                    <h2 class="text-3xl font-bold text-center mb-8 text-[#56cbf9]">互操作性全景：一项比较分析</h2>
+                    <p class="text-center text-gray-300 mb-8 max-w-4xl mx-auto">并非所有互操作性解决方案都相同。它们存在于一个信任谱系上，从完全信任最小化的协议到依赖外部验证者的协议。理解这些差异是评估其安全性和去中心化程度的关键。</p>
+                </div>
+                <div class="card mb-8">
+                    <div id="en-content-trust-chart" class="lang-content">
+                        <h3 class="text-2xl font-semibold text-center mb-6 text-white">Trust Models Compared</h3>
+                    </div>
+                    <div id="zh-content-trust-chart" class="lang-content hidden">
+                        <h3 class="text-2xl font-semibold text-center mb-6 text-white">信任模型比较</h3>
+                    </div>
+                    <div class="chart-container">
+                        <canvas id="trustModelChart"></canvas>
+                    </div>
+                    <div id="en-content-trust-caption" class="lang-content">
+                        <p class="text-center text-gray-400 mt-4">This chart compares protocols based on their core security mechanism. Trust-minimized solutions rely on on-chain cryptographic verification, while others introduce external trust assumptions.</p>
+                    </div>
+                    <div id="zh-content-trust-caption" class="lang-content hidden">
+                        <p class="text-center text-gray-400 mt-4">此图表根据协议的核心安全机制进行比较。信任最小化解决方案依赖于链上加密验证，而其他方案则引入了外部信任假设。</p>
+                    </div>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                    <div class="card">
+                        <div id="en-content-performance-chart" class="lang-content">
+                            <h3 class="text-2xl font-semibold text-center mb-6 text-white">Performance: Latency vs. Trust</h3>
+                        </div>
+                        <div id="zh-content-performance-chart" class="lang-content hidden">
+                             <h3 class="text-2xl font-semibold text-center mb-6 text-white">性能：延迟与信任</h3>
+                        </div>
+                        <div class="chart-container">
+                            <canvas id="performanceChart"></canvas>
+                        </div>
+                        <div id="en-content-performance-caption" class="lang-content">
+                            <p class="text-center text-gray-400 mt-4">There is often a trade-off between speed and security. Protocols like Wormhole offer fast finality by trusting a small set of guardians, while ZK-based solutions aim to provide both low latency and high security through cryptography.</p>
+                        </div>
+                        <div id="zh-content-performance-caption" class="lang-content hidden">
+                             <p class="text-center text-gray-400 mt-4">速度和安全性之间通常存在权衡。像 Wormhole 这样的协议通过信任一小组守护者提供快速终结性，而基于 ZK 的解决方案旨在通过密码学提供低延迟和高安全性。</p>
+                        </div>
+                    </div>
+                    <div class="card">
+                        <div id="en-content-ecosystems" class="lang-content">
+                            <h3 class="text-2xl font-semibold text-center mb-6 text-white">Supported Ecosystems</h3>
+                        </div>
+                        <div id="zh-content-ecosystems" class="lang-content hidden">
+                            <h3 class="text-2xl font-semibold text-center mb-6 text-white">支持的生态系统</h3>
+                        </div>
+                         <div class="grid grid-cols-2 sm:grid-cols-3 gap-4 text-center">
+                            <div class="stat-card bg-[#2c3e50] text-white">
+                                <div class="stat-number">100+</div>
+                                <div class="stat-label">IBC</div>
+                            </div>
+                             <div class="stat-card bg-[#2c3e50] text-white">
+                                <div class="stat-number">30+</div>
+                                <div class="stat-label">Wormhole</div>
+                            </div>
+                             <div class="stat-card bg-[#2c3e50] text-white">
+                                <div class="stat-number">20+</div>
+                                <div class="stat-label">Synapse</div>
+                            </div>
+                             <div class="stat-card bg-[#2c3e50] text-white">
+                                <div class="stat-number">All</div>
+                                <div class="stat-label">Union (Goal)</div>
+                            </div>
+                              <div class="stat-card bg-[#2c3e50] text-white">
+                                <div class="stat-number">Many</div>
+                                <div class="stat-label">zkBridge</div>
+                            </div>
+                             <div class="stat-card bg-[#2c3e50] text-white">
+                                <div class="stat-number">EVM L2s</div>
+                                <div class="stat-label">Polymer</div>
+                            </div>
+                        </div>
+                        <div id="en-content-ecosystems-caption" class="lang-content">
+                            <p class="text-center text-gray-400 mt-6">The reach of a protocol is crucial. While established players like Wormhole support many chains, emerging ZK-based protocols like Union and Polymer are designed for universal compatibility, aiming to connect the entire Web3 ecosystem.</p>
+                        </div>
+                        <div id="zh-content-ecosystems-caption" class="lang-content hidden">
+                            <p class="text-center text-gray-400 mt-6">协议的覆盖范围至关重要。虽然像 Wormhole 这样成熟的参与者支持多条链，但 Union 和 Polymer 等新兴的基于 ZK 的协议旨在实现通用兼容性，目标是连接整个 Web3 生态系统。</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+             <section id="security-risks" class="mb-16">
+                <div class="card">
+                     <div id="en-content-risks" class="lang-content">
+                        <h2 class="text-3xl font-bold text-center mb-6 text-[#ff5d8f]">Understanding Security Risks</h2>
+                        <p class="text-center text-gray-300 mb-8 max-w-4xl mx-auto">The choice of a trust model has direct implications for security. The history of cross-chain bridges is marked by significant hacks and exploits, primarily targeting trusted and optimistic systems.</p>
+                        <ul class="list-disc list-inside space-y-4 text-gray-300 max-w-4xl mx-auto">
+                            <li><strong class="text-[#56cbf9]">Trusted (External Validators):</strong> Systems that rely on a small, centralized group of validators or multisig wallets are highly vulnerable. If the majority of validators are compromised, the bridge can be exploited, leading to massive asset loss.</li>
+                            <li><strong class="text-[#fde74c]">Optimistic (Fraud Proofs):</strong> These systems assume honesty but allow a challenge period for fraud proofs. While more secure than trusted models, they introduce a latency window where a malicious transaction could temporarily go unchallenged, and require a robust community to monitor for fraud.</li>
+                            <li><strong class="text-[#00f5d4]">Trust-Minimized (ZKPs/Light Clients):</strong> These models achieve a high level of security by relying on cryptography and on-chain verification. They are not susceptible to social attacks or validator compromises, making them the most robust solution.</li>
+                        </ul>
+                    </div>
+                    <div id="zh-content-risks" class="lang-content hidden">
+                        <h2 class="text-3xl font-bold text-center mb-6 text-[#ff5d8f]">理解安全风险</h2>
+                        <p class="text-center text-gray-300 mb-8 max-w-4xl mx-auto">信任模型的选择直接关系到安全性。跨链桥的历史充斥着重大的黑客攻击和漏洞利用，主要目标是可信和乐观系统。</p>
+                        <ul class="list-disc list-inside space-y-4 text-gray-300 max-w-4xl mx-auto">
+                            <li><strong class="text-[#56cbf9]">可信（外部验证者）：</strong> 依赖于一小部分中心化验证者或多重签名钱包的系统极易受到攻击。如果大多数验证者被攻破，桥接器就可能被利用，导致巨大的资产损失。</li>
+                            <li><strong class="text-[#fde74c]">乐观（欺诈证明）：</strong> 这些系统假设诚实，但提供一个挑战期来进行欺诈证明。虽然比可信模型更安全，但它们引入了一个延迟窗口，恶意交易可能在此期间暂时不被挑战，并且需要一个强大的社区来监控欺诈。</li>
+                            <li><strong class="text-[#00f5d4]">信任最小化（ZKPs/轻客户端）：</strong> 这些模型通过依赖密码学和链上验证来达到高水平的安全性。它们不易受到社会工程攻击或验证者妥协的影响，使其成为最健壮的解决方案。</li>
+                        </ul>
+                    </div>
+                </div>
+            </section>
+
+            <section id="future" class="mb-16">
+                 <div class="card text-center">
+                    <div id="en-content-future" class="lang-content">
+                        <h2 class="text-3xl font-bold mb-6 text-[#56cbf9]">The Future is Zero-Knowledge</h2>
+                        <p class="text-gray-300 mb-8 max-w-4xl mx-auto">The trend is clear: the future of interoperability is moving towards trust-minimized, cryptographically secure solutions. Zero-Knowledge Proofs are at the forefront of this evolution, offering a path to a truly seamless and scalable "internet of blockchains" without compromising on security or decentralization.</p>
+                        <div class="p-6 bg-[#00f5d4] rounded-lg inline-block">
+                            <p class="text-xl font-bold text-black">Union is pioneering this future by building a foundational layer for universal communication, powered by the mathematical certainty of ZKPs.</p>
+                        </div>
+                    </div>
+                     <div id="zh-content-future" class="lang-content hidden">
+                        <h2 class="text-3xl font-bold mb-6 text-[#56cbf9]">未来是零知识的</h2>
+                        <p class="text-gray-300 mb-8 max-w-4xl mx-auto">趋势很明确：互操作性的未来正朝着信任最小化、密码学安全的解决方案发展。零知识证明正处于这场变革的最前沿，为实现一个真正无缝且可扩展的“区块链互联网”提供了道路，同时不牺牲安全性和去中心化。</p>
+                        <div class="p-6 bg-[#00f5d4] rounded-lg inline-block">
+                            <p class="text-xl font-bold text-black">Union 正在通过构建一个用于通用通信的基础层来开创这一未来，其核心动力正是 ZKPs 的数学确定性。</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+        </main>
+
+        <footer class="text-center text-gray-500 mt-12">
+            <div id="en-content-footer" class="lang-content">
+                <p>Infographic created based on analysis of Union protocol documentation and comparative research of interoperability solutions.</p>
+                <p>&copy; 2025 Data Visualization Inc. All rights reserved.</p>
+            </div>
+            <div id="zh-content-footer" class="lang-content hidden">
+                <p>本信息图表基于对 Union 协议文档的分析和对互操作性解决方案的比较研究而创建。</p>
+                <p>&copy; 2025 数据可视化有限公司。保留所有权利。</p>
+            </div>
+        </footer>
+
+    </div>
+
+    <script>
+        let currentLang = 'en';
+        
+        const langToggle = document.getElementById('lang-toggle');
+        const langContents = document.querySelectorAll('.lang-content');
+
+        const switchLanguage = () => {
+            currentLang = currentLang === 'en' ? 'zh' : 'en';
+            langContents.forEach(el => {
+                if (el.id.startsWith(currentLang)) {
+                    el.classList.remove('hidden');
+                } else {
+                    el.classList.add('hidden');
+                }
+            });
+            updateCharts();
+        };
+
+        langToggle.addEventListener('click', switchLanguage);
+        
+        const wrapLabel = (label) => {
+            if (label.length <= 16) {
+                return label;
+            }
+            const words = label.split(' ');
+            const lines = [];
+            let currentLine = '';
+            for (const word of words) {
+                if ((currentLine + ' ' + word).length > 16 && currentLine.length > 0) {
+                    lines.push(currentLine);
+                    currentLine = word;
+                } else {
+                    currentLine = currentLine ? currentLine + ' ' + word : word;
+                }
+            }
+            if (currentLine) {
+                lines.push(currentLine);
+            }
+            return lines;
+        };
+        
+        const tooltipTitleCallback = (tooltipItems) => {
+            const item = tooltipItems[0];
+            let label = item.chart.data.labels[item.dataIndex];
+            if (Array.isArray(label)) {
+                return label.join(' ');
+            }
+            return label;
+        };
+
+        const chartColors = {
+            blue: '#56cbf9',
+            teal: '#00f5d4',
+            pink: '#ff5d8f',
+            yellow: '#fde74c',
+            lightGray: '#e0e0e0',
+            darkGray: '#3a506b'
+        };
+
+        let trustModelChart, performanceChart;
+
+        const trustModelChartData_en = {
+            labels: ['Union', 'IBC', 'zkBridge', 'Polymer', 'Synapse', 'Wormhole'].map(wrapLabel),
+            datasets: [{
+                label: 'Trust Model',
+                data: [
+                    { x: 'Union', y: 1 },
+                    { x: 'IBC', y: 1 },
+                    { x: 'zkBridge', y: 1 },
+                    { x: 'Polymer', y: 1 },
+                    { x: 'Synapse', y: 2 },
+                    { x: 'Wormhole', y: 3 },
+                ],
+                backgroundColor: [
+                    chartColors.teal,
+                    chartColors.teal,
+                    chartColors.teal,
+                    chartColors.teal,
+                    chartColors.yellow,
+                    chartColors.pink
+                ],
+                borderColor: 'rgba(0,0,0,0)',
+                borderWidth: 1
+            }]
+        };
+
+        const trustModelChartOptions_en = {
+            responsive: true,
+            maintainAspectRatio: false,
+            indexAxis: 'y',
+            scales: {
+                x: {
+                    ticks: {
+                        color: chartColors.lightGray,
+                        callback: function(value) {
+                            const labels = {1: 'Trust-Minimized', 2: 'Optimistic', 3: 'Trusted'};
+                            return labels[value] || '';
+                        }
+                    },
+                    grid: { color: chartColors.darkGray }
+                },
+                y: {
+                    ticks: { color: chartColors.lightGray, font: { size: 12 } },
+                    grid: { display: false }
+                }
+            },
+            plugins: {
+                legend: { display: false },
+                tooltip: {
+                    callbacks: {
+                        title: tooltipTitleCallback,
+                        label: function(context) {
+                            const value = context.parsed.x;
+                            const labels = {1: 'Trust-Minimized (ZKP/Light Client)', 2: 'Optimistic (Fraud Proofs)', 3: 'Trusted (External Validators)'};
+                            return labels[value] || '';
+                        }
+                    }
+                }
+            }
+        };
+
+        const trustModelChartData_zh = {
+            labels: ['Union', 'IBC', 'zkBridge', 'Polymer', 'Synapse', 'Wormhole'].map(wrapLabel),
+            datasets: [{
+                label: '信任模型',
+                data: [
+                    { x: 'Union', y: 1 },
+                    { x: 'IBC', y: 1 },
+                    { x: 'zkBridge', y: 1 },
+                    { x: 'Polymer', y: 1 },
+                    { x: 'Synapse', y: 2 },
+                    { x: 'Wormhole', y: 3 },
+                ],
+                backgroundColor: [
+                    chartColors.teal,
+                    chartColors.teal,
+                    chartColors.teal,
+                    chartColors.teal,
+                    chartColors.yellow,
+                    chartColors.pink
+                ],
+                borderColor: 'rgba(0,0,0,0)',
+                borderWidth: 1
+            }]
+        };
+
+        const trustModelChartOptions_zh = {
+            responsive: true,
+            maintainAspectRatio: false,
+            indexAxis: 'y',
+            scales: {
+                x: {
+                    ticks: {
+                        color: chartColors.lightGray,
+                        callback: function(value) {
+                            const labels = {1: '信任最小化', 2: '乐观', 3: '可信'};
+                            return labels[value] || '';
+                        }
+                    },
+                    grid: { color: chartColors.darkGray }
+                },
+                y: {
+                    ticks: { color: chartColors.lightGray, font: { size: 12 } },
+                    grid: { display: false }
+                }
+            },
+            plugins: {
+                legend: { display: false },
+                tooltip: {
+                    callbacks: {
+                        title: tooltipTitleCallback,
+                        label: function(context) {
+                            const value = context.parsed.x;
+                            const labels = {1: '信任最小化 (ZKP/轻客户端)', 2: '乐观 (欺诈证明)', 3: '可信 (外部验证者)'};
+                            return labels[value] || '';
+                        }
+                    }
+                }
+            }
+        };
+
+        const performanceChartData_en = {
+            datasets: [
+                {
+                    label: 'Union / Polymer',
+                    data: [{x: 2, y: 9, r: 20}],
+                    backgroundColor: chartColors.teal,
+                    borderColor: 'rgba(0,0,0,0)'
+                },
+                {
+                    label: 'Wormhole',
+                    data: [{x: 8, y: 5, r: 25}],
+                    backgroundColor: chartColors.pink,
+                    borderColor: 'rgba(0,0,0,0)'
+                },
+                {
+                    label: 'Synapse',
+                    data: [{x: 6, y: 6, r: 18}],
+                    backgroundColor: chartColors.yellow,
+                    borderColor: 'rgba(0,0,0,0)'
+                },
+                {
+                    label: 'IBC',
+                    data: [{x: 4, y: 8, r: 15}],
+                    backgroundColor: chartColors.blue,
+                    borderColor: 'rgba(0,0,0,0)'
+                }
+            ]
+        };
+
+        const performanceChartOptions_en = {
+            responsive: true,
+            maintainAspectRatio: false,
+            scales: {
+                x: {
+                    title: { display: true, text: 'Transaction Speed / Finality (Higher is Faster)', color: chartColors.lightGray },
+                    ticks: { color: chartColors.lightGray },
+                    grid: { color: chartColors.darkGray }
+                },
+                y: {
+                    title: { display: true, text: 'Security / Trust-Minimization (Higher is Better)', color: chartColors.lightGray },
+                    ticks: { color: chartColors.lightGray },
+                    grid: { color: chartColors.darkGray }
+                }
+            },
+            plugins: {
+                legend: {
+                    labels: { color: chartColors.lightGray }
+                },
+                tooltip: {
+                    callbacks: {
+                        label: function(context) {
+                            let label = context.dataset.label || '';
+                            if (label) { label += ': '; }
+                            label += `(Speed: ${context.parsed.x}, Security: ${context.parsed.y})`;
+                            return label;
+                        }
+                    }
+                }
+            }
+        };
+        
+        const performanceChartData_zh = {
+            datasets: [
+                {
+                    label: 'Union / Polymer',
+                    data: [{x: 2, y: 9, r: 20}],
+                    backgroundColor: chartColors.teal,
+                    borderColor: 'rgba(0,0,0,0)'
+                },
+                {
+                    label: 'Wormhole',
+                    data: [{x: 8, y: 5, r: 25}],
+                    backgroundColor: chartColors.pink,
+                    borderColor: 'rgba(0,0,0,0)'
+                },
+                {
+                    label: 'Synapse',
+                    data: [{x: 6, y: 6, r: 18}],
+                    backgroundColor: chartColors.yellow,
+                    borderColor: 'rgba(0,0,0,0)'
+                },
+                {
+                    label: 'IBC',
+                    data: [{x: 4, y: 8, r: 15}],
+                    backgroundColor: chartColors.blue,
+                    borderColor: 'rgba(0,0,0,0)'
+                }
+            ]
+        };
+
+        const performanceChartOptions_zh = {
+            responsive: true,
+            maintainAspectRatio: false,
+            scales: {
+                x: {
+                    title: { display: true, text: '交易速度 / 终结性 (越高越快)', color: chartColors.lightGray },
+                    ticks: { color: chartColors.lightGray },
+                    grid: { color: chartColors.darkGray }
+                },
+                y: {
+                    title: { display: true, text: '安全性 / 信任最小化 (越高越好)', color: chartColors.lightGray },
+                    ticks: { color: chartColors.lightGray },
+                    grid: { color: chartColors.darkGray }
+                }
+            },
+            plugins: {
+                legend: {
+                    labels: { color: chartColors.lightGray }
+                },
+                tooltip: {
+                    callbacks: {
+                        label: function(context) {
+                            let label = context.dataset.label || '';
+                            if (label) { label += ': '; }
+                            if (currentLang === 'zh') {
+                                label += `(速度: ${context.parsed.x}, 安全性: ${context.parsed.y})`;
+                            } else {
+                                label += `(Speed: ${context.parsed.x}, Security: ${context.parsed.y})`;
+                            }
+                            return label;
+                        }
+                    }
+                }
+            }
+        };
+
+
+        const renderCharts = () => {
+            const trustModelCtx = document.getElementById('trustModelChart').getContext('2d');
+            const performanceCtx = document.getElementById('performanceChart').getContext('2d');
+            
+            const trustData = currentLang === 'en' ? trustModelChartData_en : trustModelChartData_zh;
+            const trustOptions = currentLang === 'en' ? trustModelChartOptions_en : trustModelChartOptions_zh;
+            const perfData = currentLang === 'en' ? performanceChartData_en : performanceChartData_zh;
+            const perfOptions = currentLang === 'en' ? performanceChartOptions_en : performanceChartOptions_zh;
+
+            if (trustModelChart) trustModelChart.destroy();
+            trustModelChart = new Chart(trustModelCtx, { type: 'bar', data: trustData, options: trustOptions });
+
+            if (performanceChart) performanceChart.destroy();
+            performanceChart = new Chart(performanceCtx, { type: 'bubble', data: perfData, options: perfOptions });
+        };
+
+        const updateCharts = () => {
+            const trustData = currentLang === 'en' ? trustModelChartData_en : trustModelChartData_zh;
+            const trustOptions = currentLang === 'en' ? trustModelChartOptions_en : trustModelChartOptions_zh;
+            const perfData = currentLang === 'en' ? performanceChartData_en : performanceChartData_zh;
+            const perfOptions = currentLang === 'en' ? performanceChartOptions_en : performanceChartOptions_zh;
+
+            trustModelChart.data = trustData;
+            trustModelChart.options = trustOptions;
+            trustModelChart.update();
+
+            performanceChart.data = perfData;
+            performanceChart.options = perfOptions;
+            performanceChart.update();
+        };
+
+        window.onload = function () {
+            renderCharts();
+        };
+    </script>
+</body>
+</html>
